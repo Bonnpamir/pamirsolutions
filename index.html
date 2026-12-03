@@ -1,0 +1,810 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#203f32">
+
+<title>pamirsolutions UG | Reinigung in Bonn</title>
+<meta name="description" content="pamirsolutions UG – professionelle Reinigung in Bonn und Umgebung. Büroreinigung, Gebäudereinigung, Fensterreinigung und mehr.">
+
+<style>
+:root {
+  --green:#203f32;
+  --dark:#172f26;
+  --sage:#6f8978;
+  --cream:#f6f5ef;
+  --gold:#c5aa7b;
+  --white:#fff;
+  --text:#29352e;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html { scroll-behavior:smooth; }
+
+body {
+  font-family:Arial, sans-serif;
+  color:var(--text);
+  line-height:1.7;
+}
+
+.container {
+  width:90%;
+  max-width:1150px;
+  margin:auto;
+}
+
+header {
+  background:var(--green);
+  position:sticky;
+  top:0;
+  z-index:1000;
+  box-shadow:0 3px 15px #0002;
+}
+
+.navbar {
+  min-height:90px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+
+.logo img {
+  width:185px;
+  height:75px;
+  object-fit:contain;
+  background:white;
+  border-radius:8px;
+  padding:3px;
+}
+
+nav {
+  display:flex;
+  align-items:center;
+  gap:25px;
+}
+
+nav a {
+  color:white;
+  text-decoration:none;
+  font-size:15px;
+  transition:.3s;
+}
+
+nav a:hover { color:var(--gold); }
+
+.menu {
+  display:none;
+  color:white;
+  background:none;
+  border:1px solid #ffffff66;
+  padding:8px 13px;
+  font-size:25px;
+  border-radius:7px;
+  cursor:pointer;
+}
+
+.hero {
+  min-height:620px;
+  display:flex;
+  align-items:center;
+  color:white;
+  background:
+  linear-gradient(90deg,#142f25ed,#142f2570),
+  url("https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1800&q=85")
+  center/cover;
+}
+
+.hero-content {
+  max-width:680px;
+  padding:100px 0;
+}
+
+.small-title {
+  color:var(--gold);
+  text-transform:uppercase;
+  letter-spacing:3px;
+  font-weight:bold;
+}
+
+.hero h1 {
+  font-size:clamp(38px,6vw,65px);
+  line-height:1.15;
+  margin:20px 0;
+}
+
+.hero p {
+  font-size:19px;
+  color:#e7eee8;
+  margin-bottom:30px;
+}
+
+.btn {
+  display:inline-block;
+  background:var(--gold);
+  color:#203329;
+  padding:13px 25px;
+  border-radius:30px;
+  text-decoration:none;
+  font-weight:bold;
+  border:0;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.btn:hover {
+  background:white;
+  transform:translateY(-3px);
+}
+
+.btn-outline {
+  background:transparent;
+  color:white;
+  border:1px solid white;
+  margin-left:10px;
+}
+
+section { padding:85px 0; }
+
+.section-title {
+  text-align:center;
+  margin-bottom:45px;
+}
+
+.section-title h2 {
+  color:var(--green);
+  font-size:36px;
+  margin-bottom:12px;
+}
+
+.section-title p { color:#777; }
+
+.about-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:50px;
+  align-items:center;
+}
+
+.about-image {
+  width:100%;
+  height:420px;
+  object-fit:cover;
+  border-radius:15px;
+}
+
+.about h2 {
+  color:var(--green);
+  font-size:35px;
+  margin-bottom:20px;
+}
+
+.about p { margin-bottom:15px; }
+
+.checklist {
+  list-style:none;
+  margin:25px 0;
+}
+
+.checklist li { margin:12px 0; }
+
+.checklist li::before {
+  content:"✓ ";
+  color:var(--sage);
+  font-weight:bold;
+}
+
+.services {
+  background:var(--cream);
+}
+
+.service-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:22px;
+}
+
+.service-card {
+  background:white;
+  padding:30px;
+  border-radius:14px;
+  box-shadow:0 5px 20px #0000000c;
+  transition:.3s;
+}
+
+.service-card:hover {
+  transform:translateY(-6px);
+  box-shadow:0 12px 30px #0002;
+}
+
+.service-icon {
+  font-size:35px;
+  margin-bottom:12px;
+}
+
+.service-card h3 {
+  color:var(--green);
+  margin-bottom:10px;
+}
+
+.service-card p { color:#777; }
+
+.why {
+  background:var(--green);
+  color:white;
+  text-align:center;
+}
+
+.why h2 {
+  font-size:35px;
+  margin-bottom:35px;
+}
+
+.why-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:30px;
+}
+
+.why-card h3 {
+  color:var(--gold);
+  margin-bottom:12px;
+}
+
+.process {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:25px;
+}
+
+.process-card {
+  border-top:3px solid var(--gold);
+  padding:25px;
+  background:var(--cream);
+  border-radius:8px;
+}
+
+.process-card h3 {
+  color:var(--green);
+  margin-bottom:10px;
+}
+
+.contact {
+  background:var(--cream);
+}
+
+.contact-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:45px;
+}
+
+.contact-info h2 {
+  color:var(--green);
+  font-size:32px;
+  margin-bottom:20px;
+}
+
+.contact-info p { margin:18px 0; }
+
+.contact-info a {
+  color:var(--green);
+  text-decoration:none;
+}
+
+form {
+  background:white;
+  padding:30px;
+  border-radius:15px;
+  box-shadow:0 5px 25px #0001;
+}
+
+form h3 {
+  color:var(--green);
+  font-size:24px;
+  margin-bottom:20px;
+}
+
+input, select, textarea {
+  width:100%;
+  padding:13px;
+  margin:8px 0 15px;
+  border:1px solid #d5ddd6;
+  border-radius:7px;
+  font-family:inherit;
+  font-size:15px;
+}
+
+textarea {
+  min-height:130px;
+  resize:vertical;
+}
+
+.privacy {
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  font-size:13px;
+  margin:10px 0 20px;
+}
+
+.privacy input {
+  width:auto;
+  margin-top:5px;
+}
+
+footer {
+  background:var(--dark);
+  color:white;
+  padding:50px 0 20px;
+}
+
+.footer-grid {
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr;
+  gap:35px;
+  padding-bottom:30px;
+}
+
+footer h3 {
+  color:var(--gold);
+  margin-bottom:15px;
+}
+
+footer p { color:#d1ddd4; margin:8px 0; }
+
+footer a {
+  color:white;
+  text-decoration:none;
+}
+
+footer a:hover { color:var(--gold); }
+
+.footer-logo {
+  width:180px;
+  background:white;
+  padding:5px;
+  border-radius:8px;
+  margin-bottom:15px;
+}
+
+.footer-bottom {
+  border-top:1px solid #ffffff30;
+  text-align:center;
+  padding-top:20px;
+  font-size:14px;
+  color:#c8d3ca;
+}
+
+@media(max-width:850px) {
+  .menu { display:block; }
+
+  nav {
+    display:none;
+    position:absolute;
+    top:90px;
+    left:0;
+    width:100%;
+    background:var(--green);
+    padding:25px;
+    flex-direction:column;
+  }
+
+  nav.active { display:flex; }
+
+  .about-grid,
+  .contact-grid {
+    grid-template-columns:1fr;
+  }
+
+  .service-grid { grid-template-columns:repeat(2,1fr); }
+
+  .why-grid,
+  .process {
+    grid-template-columns:1fr;
+  }
+
+  .footer-grid { grid-template-columns:1fr; }
+}
+
+@media(max-width:550px) {
+  .service-grid { grid-template-columns:1fr; }
+
+  .hero { min-height:550px; }
+
+  .hero h1 { font-size:39px; }
+
+  section { padding:60px 0; }
+
+  .about-image { height:300px; }
+
+  .btn-outline {
+    margin:12px 0 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+<div class="container navbar">
+
+<a href="#home" class="logo">
+<img src="pamirsolutions-logo.png" alt="Pamir Solutions Logo">
+</a>
+
+<button class="menu" onclick="toggleMenu()" aria-label="Menü öffnen">☰</button>
+
+<nav id="navigation">
+<a href="#home" onclick="closeMenu()">Startseite</a>
+<a href="#about" onclick="closeMenu()">Über uns</a>
+<a href="#services" onclick="closeMenu()">Leistungen</a>
+<a href="#why" onclick="closeMenu()">Warum wir?</a>
+<a href="#contact" onclick="closeMenu()">Kontakt</a>
+</nav>
+
+</div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+<div class="container hero-content">
+
+<div class="small-title">pamirsolutions UG · Bonn</div>
+
+<h1>Sauberkeit, auf die Sie sich verlassen können.</h1>
+
+<p>
+Ihr zuverlässiger Partner für professionelle Reinigungsdienstleistungen
+in Bonn und Umgebung. Qualität, Zuverlässigkeit und Kundenzufriedenheit
+stehen bei uns im Mittelpunkt.
+</p>
+
+<a href="#contact" class="btn">Kostenloses Angebot anfragen</a>
+<a href="tel:+4915783252222" class="btn btn-outline">Jetzt anrufen</a>
+
+</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+<div class="container about-grid">
+
+<div>
+<img class="about-image"
+src="https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?auto=format&fit=crop&w=1000&q=85"
+alt="Professionelle Reinigung">
+</div>
+
+<div class="about">
+<div class="small-title">Über unser Unternehmen</div>
+
+<h2>Willkommen bei pamirsolutions UG</h2>
+
+<p>
+Wir sind Ihr zuverlässiger Partner für professionelle
+Reinigungsdienstleistungen in Bonn und Umgebung.
+</p>
+
+<p>
+Unser Ziel ist es, saubere, gepflegte und angenehme Räume
+zu schaffen. Wir bieten individuelle Reinigungslösungen
+für Unternehmen, Praxen, Hotels und private Haushalte.
+</p>
+
+<ul class="checklist">
+<li>Zuverlässiger Kundenservice</li>
+<li>Individuelle Reinigungslösungen</li>
+<li>Sorgfältige und gründliche Arbeit</li>
+<li>Flexible Terminvereinbarung</li>
+</ul>
+
+<a href="#contact" class="btn">Kontakt aufnehmen</a>
+</div>
+
+</div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+<div class="container">
+
+<div class="section-title">
+<div class="small-title">Unsere Dienstleistungen</div>
+<h2>Unsere Reinigungsleistungen</h2>
+<p>Professionelle Reinigung für Unternehmen und Privathaushalte.</p>
+</div>
+
+<div class="service-grid">
+
+<div class="service-card">
+<div class="service-icon">🏢</div>
+<h3>Büroreinigung</h3>
+<p>Saubere Büros, Arbeitsplätze und Besprechungsräume für ein angenehmes Arbeitsumfeld.</p>
+</div>
+
+<div class="service-card">
+<div class="service-icon">🏠</div>
+<h3>Gebäudereinigung</h3>
+<p>Professionelle Pflege und Reinigung von Gebäuden und gewerblichen Räumen.</p>
+</div>
+
+<div class="service-card">
+<div class="service-icon">🧹</div>
+<h3>Treppenhausreinigung</h3>
+<p>Saubere Treppenhäuser, Flure und Eingangsbereiche.</p>
+</div>
+
+<div class="service-card">
+<div class="service-icon">🪟</div>
+<h3>Fensterreinigung</h3>
+<p>Gründliche Reinigung von Fenstern und Glasflächen.</p>
+</div>
+
+<div class="service-card">
+<div class="service-icon">🏥</div>
+<h3>Praxisreinigung</h3>
+<p>Bedarfsgerechte Reinigung von Arztpraxen und Behandlungsräumen.</p>
+</div>
+
+<div class="service-card">
+<div class="service-icon">✨</div>
+<h3>Grundreinigung</h3>
+<p>Intensive Reinigung von Böden, Oberflächen und Räumlichkeiten.</p>
+</div>
+
+<div class="service-card">
+<div class="service-icon">🏗️</div>
+<h3>Baureinigung</h3>
+<p>Reinigung während und nach Bau- und Renovierungsarbeiten.</p>
+</div>
+
+<div class="service-card">
+<div class="service-icon">🏨</div>
+<h3>Hotelreinigung</h3>
+<p>Professionelle Reinigung von Hotelzimmern und Gemeinschaftsbereichen.</p>
+</div>
+
+<div class="service-card">
+<div class="service-icon">🧽</div>
+<h3>Private Haushalte</h3>
+<p>Regelmäßige und individuelle Reinigung Ihrer privaten Wohnräume.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- WHY US -->
+<section class="why" id="why">
+<div class="container">
+
+<h2>Warum pamirsolutions UG?</h2>
+
+<div class="why-grid">
+
+<div class="why-card">
+<h3>✓ Zuverlässigkeit</h3>
+<p>Wir legen Wert auf klare Absprachen und zuverlässigen Service.</p>
+</div>
+
+<div class="why-card">
+<h3>✓ Qualität</h3>
+<p>Gründliche Reinigung und sorgfältige Ausführung unserer Leistungen.</p>
+</div>
+
+<div class="why-card">
+<h3>✓ Kundenzufriedenheit</h3>
+<p>Ihre Wünsche und Anforderungen stehen bei uns im Mittelpunkt.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+<div class="container">
+
+<div class="section-title">
+<div class="small-title">Unser Ablauf</div>
+<h2>So einfach funktioniert es</h2>
+</div>
+
+<div class="process">
+
+<div class="process-card">
+<h3>1. Kontaktaufnahme</h3>
+<p>Sie kontaktieren uns telefonisch oder über unser Kontaktformular.</p>
+</div>
+
+<div class="process-card">
+<h3>2. Beratung</h3>
+<p>Wir besprechen Ihre Wünsche und den benötigten Reinigungsumfang.</p>
+</div>
+
+<div class="process-card">
+<h3>3. Angebot</h3>
+<p>Sie erhalten ein individuelles und unverbindliches Angebot.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+<div class="container">
+
+<div class="section-title">
+<div class="small-title">Kontakt</div>
+<h2>Wir freuen uns auf Ihre Anfrage</h2>
+<p>Nehmen Sie Kontakt mit uns auf. Wir beraten Sie gerne.</p>
+</div>
+
+<div class="contact-grid">
+
+<div class="contact-info">
+<h2>pamirsolutions UG</h2>
+
+<p>📍 Standort: Bonn und Umgebung</p>
+
+<p>📞 Telefon:<br>
+<a href="tel:+4915783252222">+49 1578 3252222</a>
+</p>
+
+<p>✉️ E-Mail:<br>
+<a href="mailto:pamirsolutions@hotmail.com">
+pamirsolutions@hotmail.com
+</a>
+</p>
+
+<p><strong>Unsere Dienstleistungen:</strong></p>
+<p>Büroreinigung, Gebäudereinigung, Treppenhausreinigung,
+Fensterreinigung, Praxisreinigung, Grundreinigung,
+Baureinigung, Hotelreinigung und private Haushalte.</p>
+
+<a href="tel:+4915783252222" class="btn">Jetzt anrufen</a>
+</div>
+
+<form id="contactForm">
+
+<h3>Nachricht senden</h3>
+
+<label for="name">Ihr Name *</label>
+<input type="text" id="name" name="name" required placeholder="Ihr Name">
+
+<label for="email">Ihre E-Mail *</label>
+<input type="email" id="email" name="email" required placeholder="Ihre E-Mail-Adresse">
+
+<label for="phone">Telefonnummer</label>
+<input type="tel" id="phone" name="phone" placeholder="Ihre Telefonnummer">
+
+<label for="service">Gewünschte Dienstleistung *</label>
+<select id="service" name="service" required>
+<option value="">Bitte auswählen</option>
+<option>Büroreinigung</option>
+<option>Gebäudereinigung</option>
+<option>Treppenhausreinigung</option>
+<option>Fensterreinigung</option>
+<option>Praxisreinigung</option>
+<option>Grundreinigung</option>
+<option>Baureinigung</option>
+<option>Hotelreinigung</option>
+<option>Private Haushalte</option>
+<option>Sonstiges</option>
+</select>
+
+<label for="message">Ihre Nachricht *</label>
+<textarea id="message" name="message" required placeholder="Wie können wir Ihnen helfen?"></textarea>
+
+<label class="privacy">
+<input type="checkbox" id="privacy" required>
+<span>Ich habe die Datenschutzhinweise gelesen und bin mit der Verarbeitung meiner Angaben zur Bearbeitung der Anfrage einverstanden.</span>
+</label>
+
+<button type="submit" class="btn">Anfrage vorbereiten →</button>
+
+<p style="font-size:12px;color:#777;margin-top:12px;">
+Beim Absenden öffnet sich Ihr E-Mail-Programm.
+Die Nachricht wird nicht automatisch versendet.
+</p>
+
+</form>
+
+</div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+<div class="container">
+
+<div class="footer-grid">
+
+<div>
+<img class="footer-logo"
+src="pamirsolutions-logo.png"
+alt="Pamir Solutions Logo">
+
+<p>Ihr zuverlässiger Partner für professionelle Reinigung in Bonn und Umgebung.</p>
+</div>
+
+<div>
+<h3>Kontakt</h3>
+<p><a href="tel:+4915783252222">+49 1578 3252222</a></p>
+<p><a href="mailto:pamirsolutions@hotmail.com">pamirsolutions@hotmail.com</a></p>
+<p>Bonn, Deutschland</p>
+</div>
+
+<div>
+<h3>Informationen</h3>
+<p><a href="impressum.html">Impressum</a></p>
+<p><a href="datenschutz.html">Datenschutz</a></p>
+<p><a href="#contact">Kontakt</a></p>
+</div>
+
+</div>
+
+<div class="footer-bottom">
+© <span id="year"></span> pamirsolutions UG – Alle Rechte vorbehalten.
+</div>
+
+</div>
+</footer>
+
+<script>
+function toggleMenu() {
+  document.getElementById("navigation").classList.toggle("active");
+}
+
+function closeMenu() {
+  document.getElementById("navigation").classList.remove("active");
+}
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+document.getElementById("contactForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const name = document.getElementById("name").value;
+  const email = document.getElementById("email").value;
+  const phone = document.getElementById("phone").value;
+  const service = document.getElementById("service").value;
+  const message = document.getElementById("message").value;
+  const privacy = document.getElementById("privacy").checked;
+
+  if (!privacy) {
+    alert("Bitte bestätigen Sie die Datenschutzhinweise.");
+    return;
+  }
+
+  const subject = encodeURIComponent("Neue Kundenanfrage: " + name);
+
+  const body = encodeURIComponent(
+    "Neue Anfrage von der Website pamirsolutions UG\n\n" +
+    "Name: " + name + "\n" +
+    "E-Mail: " + email + "\n" +
+    "Telefon: " + phone + "\n" +
+    "Dienstleistung: " + service + "\n\n" +
+    "Nachricht:\n" + message
+  );
+
+  window.location.href =
+    "mailto:pamirsolutions@hotmail.com?subject=" +
+    subject + "&body=" + body;
+});
+</script>
+
+</body>
+</html>
